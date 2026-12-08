@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meetnote"
+version = "1.0.0"
+description = "Offline meeting assistant: records mic + system audio, transcribes with Whisper, tells speakers apart and writes summaries, decisions and action items. A Windows desktop app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "rrachitp" }]
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.6", "numpy>=1.24", "httpx>=0.25", "faster-whisper>=1.1", "av>=12", "soundcard>=0.4.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/rrachitp/meetnote"
+
+[project.scripts]
+meetnote = "meetnote.__main__:main"
+
+[project.gui-scripts]
+meetnote-app = "meetnote.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "I001", "UP007", "B023", "E731", "B905", "E741", "UP045"]

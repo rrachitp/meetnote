@@ -1,0 +1,31 @@
+{
+  "note": "Measured with `python -m meetnote eval-speech` on the 8 test meetings from tools/make_eval_set.py (18.9 min of LibriSpeech dev-clean, 3-4 speakers each), Whisper on CPU (2 vCPU Xeon @ 2.3 GHz, int8). DER uses a 0.25 s collar; thresholds were tuned on the 4 separate tune meetings. The 'Whisper segments' DER column uses whisper-base (the default); with tiny it was 6.7% (neural) / 32.6% (MFCC), with small 7.3% / 29.7%. The small run shared the CPU with another job, so its speed is pessimistic.",
+  "whisper": {
+    "tiny": {
+      "wer": 0.0756,
+      "rtf": 0.057
+    },
+    "base": {
+      "wer": 0.0552,
+      "rtf": 0.093
+    },
+    "small": {
+      "wer": 0.0346,
+      "rtf": 0.23
+    }
+  },
+  "diarization": {
+    "mfcc": {
+      "oracle segments": 0.2153,
+      "Whisper segments": 0.2744,
+      "speakers known": 0.213,
+      "speaker_count_correct": 0.5
+    },
+    "neural": {
+      "oracle segments": 0.0,
+      "Whisper segments": 0.0675,
+      "speakers known": 0.0,
+      "speaker_count_correct": 1.0
+    }
+  }
+}
